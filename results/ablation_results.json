@@ -1,0 +1,138 @@
+{
+ "test_unseen": {
+  "full": {
+   "n": 250,
+   "hits1": 0.8,
+   "f1": 0.7977620287277333,
+   "path_acc": 0.8,
+   "coverage": 1.0,
+   "hallucination": 0.2,
+   "time_avg_ms": 0.41891799989389256,
+   "n_candidates_avg": 23.752,
+   "total_time_s": 0.10585665702819824
+  },
+  "no_ga": {
+   "n": 250,
+   "hits1": 0.788,
+   "f1": 0.7795187703364175,
+   "path_acc": 0.788,
+   "coverage": 1.0,
+   "hallucination": 0.212,
+   "time_avg_ms": 0.4159019995422568,
+   "n_candidates_avg": 20.656,
+   "total_time_s": 0.10447907447814941
+  },
+  "no_retrieval": {
+   "n": 250,
+   "hits1": 0.02,
+   "f1": 0.03192380952380952,
+   "path_acc": 0.472,
+   "coverage": 0.084,
+   "hallucination": 0.7619047619047619,
+   "time_avg_ms": 0.021982799953548238,
+   "n_candidates_avg": 23.752,
+   "total_time_s": 0.005004405975341797
+  },
+  "no_calibration": {
+   "n": 250,
+   "hits1": 0.7,
+   "f1": 0.7044286953943999,
+   "path_acc": 0.692,
+   "coverage": 1.0,
+   "hallucination": 0.3,
+   "time_avg_ms": 0.41123080014949664,
+   "n_candidates_avg": 23.752,
+   "total_time_s": 0.10457968711853027
+  },
+  "no_abstain": {
+   "n": 250,
+   "hits1": 0.8,
+   "f1": 0.7977620287277333,
+   "path_acc": 0.8,
+   "coverage": 1.0,
+   "hallucination": 0.2,
+   "time_avg_ms": 0.42101239977637306,
+   "n_candidates_avg": 23.752,
+   "total_time_s": 0.10546112060546875
+  },
+  "no_semantic": {
+   "n": 250,
+   "hits1": 0.652,
+   "f1": 0.6592953620610666,
+   "path_acc": 0.724,
+   "coverage": 0.844,
+   "hallucination": 0.22748815165876776,
+   "time_avg_ms": 6.825230000016745,
+   "n_candidates_avg": 24.388,
+   "total_time_s": 1.7067656517028809
+  }
+ },
+ "test_all": {
+  "full": {
+   "n": 500,
+   "hits1": 0.9,
+   "f1": 0.8988164982348344,
+   "path_acc": 0.9,
+   "coverage": 1.0,
+   "hallucination": 0.1,
+   "time_avg_ms": 0.43762380006955937,
+   "n_candidates_avg": 23.334,
+   "total_time_s": 0.22027230262756348
+  },
+  "no_ga": {
+   "n": 500,
+   "hits1": 0.894,
+   "f1": 0.8869709702807226,
+   "path_acc": 0.894,
+   "coverage": 1.0,
+   "hallucination": 0.106,
+   "time_avg_ms": 0.42416319996118546,
+   "n_candidates_avg": 20.22,
+   "total_time_s": 0.2138073444366455
+  },
+  "no_retrieval": {
+   "n": 500,
+   "hits1": 0.48,
+   "f1": 0.48596190476190476,
+   "path_acc": 0.716,
+   "coverage": 0.532,
+   "hallucination": 0.09774436090225563,
+   "time_avg_ms": 0.022496799894724973,
+   "n_candidates_avg": 23.334,
+   "total_time_s": 0.012157917022705078
+  },
+  "no_calibration": {
+   "n": 500,
+   "hits1": 0.85,
+   "f1": 0.8521498315681678,
+   "path_acc": 0.846,
+   "coverage": 1.0,
+   "hallucination": 0.15,
+   "time_avg_ms": 0.4222603999223793,
+   "n_candidates_avg": 23.334,
+   "total_time_s": 0.21167778968811035
+  },
+  "no_abstain": {
+   "n": 500,
+   "hits1": 0.9,
+   "f1": 0.8988164982348344,
+   "path_acc": 0.9,
+   "coverage": 1.0,
+   "hallucination": 0.1,
+   "time_avg_ms": 0.4425268000923097,
+   "n_candidates_avg": 23.334,
+   "total_time_s": 0.2230241298675537
+  },
+  "no_semantic": {
+   "n": 500,
+   "hits1": 0.816,
+   "f1": 0.805535545853882,
+   "path_acc": 0.852,
+   "coverage": 0.912,
+   "hallucination": 0.10526315789473684,
+   "time_avg_ms": 3.5665057999867713,
+   "n_candidates_avg": 24.496,
+   "total_time_s": 1.7845799922943115
+  }
+ }
+}

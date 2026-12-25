@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识图谱多跳推理演示系统</title>
+<style>
+  :root {
+    --blue: #2f5597;
+    --light-blue: #eaf1fb;
+    --purple: #7030a0;
+    --light-purple: #f3eaf7;
+    --green: #548235;
+    --light-green: #eaf6ea;
+    --orange: #bf8f00;
+    --light-orange: #fff4e0;
+    --gray: #595959;
+    --border: #d9e1f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+    background: #f4f6fa;
+    color: #1f2328;
+  }
+  header {
+    background: linear-gradient(120deg, #1f3b73, #2f5597);
+    color: #fff;
+    padding: 26px 32px 22px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: 1px; }
+  header p { margin: 0; font-size: 13px; opacity: 0.88; }
+  main { max-width: 1080px; margin: 22px auto 40px; padding: 0 18px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(31, 59, 115, 0.05);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: var(--blue);
+    border-left: 4px solid var(--blue);
+    padding-left: 10px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid #c9d3e6;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+  }
+  textarea:focus, input:focus, select:focus { border-color: var(--blue); }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .row label { font-size: 13px; color: var(--gray); }
+  input[type="text"] {
+    padding: 8px 10px;
+    border: 1px solid #c9d3e6;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 140px;
+    font-family: inherit;
+  }
+  select {
+    padding: 8px 10px;
+    border: 1px solid #c9d3e6;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    font-family: inherit;
+  }
+  button.primary {
+    margin-left: auto;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 26px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button.primary:hover { background: #24457c; }
+  button.primary:disabled { opacity: 0.55; cursor: wait; }
+  .examples { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button {
+    background: #f7f9fd;
+    border: 1px solid var(--border);
+    color: var(--gray);
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .examples button:hover { border-color: var(--blue); color: var(--blue); }
+  .answer-box {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .answer {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .answer.abstain { color: #c00000; font-size: 22px; }
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: var(--light-green);
+    color: var(--green);
+  }
+  .tag.warn { background: #fdecec; color: #c00000; }
+  .meta { margin-top: 10px; font-size: 13px; color: var(--gray); }
+  .path {
+    margin: 12px 0 2px;
+    padding: 10px 14px;
+    background: #f7f9fd;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.9;
+    word-break: break-all;
+  }
+  .path .rel { color: var(--purple); }
+  .path .ent { color: var(--blue); font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  th, td {
+    border-bottom: 1px solid #e8edf6;
+    padding: 8px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { color: var(--gray); font-weight: 600; background: #f7f9fd; }
+  tr.top td { background: #f3f7ff; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .error { color: #c00000; font-size: 14px; }
+  footer { text-align: center; color: #8a8f98; font-size: 12px; padding: 8px 0 26px; }
+  .bar {
+    height: 8px;
+    background: #e8edf6;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 180px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .bar > span { display: block; height: 100%; background: var(--green); }
+  .bar.low > span { background: #c00000; }
+  @media (max-width: 720px) {
+    header { padding: 20px 18px; }
+    .row label { width: 100%; }
+    input[type="text"] { width: 100%; }
+    button.primary { margin-left: 0; width: 100%; }
+    table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>知识图谱多跳推理演示系统</h1>
+  <p>混合路径搜索：A* / MCTS + 遗传算法 + 语义引导 + 小样本特征校准 + 对比式检索增强</p>
+</header>
+<main>
+  <section class="card">
+    <h2>输入问题</h2>
+    <textarea id="question" placeholder="例如：P136拍的作品的制作公司的办公点设在哪里？"></textarea>
+    <div class="row">
+      <label>主题实体</label>
+      <input type="text" id="topic" placeholder="可留空自动识别">
+      <label>跳数</label>
+      <select id="hop">
+        <option value="1">1 跳</option>
+        <option value="2">2 跳</option>
+        <option value="3">3 跳</option>
+      </select>
+      <label>方法</label>
+      <select id="method"></select>
+      <button class="primary" id="submit">开始推理</button>
+    </div>
+    <div class="examples" id="examples"></div>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <h2>推理结果</h2>
+    <div id="resultBody"></div>
+  </section>
+</main>
+<footer>本地离线演示使用可复现的语义先验；配置 HPSF_LLM_API_KEY 后可切换大模型语义后端。</footer>
+
+<script>
+const METHOD_LABELS = {
+  "full": "HPSF（完整）",
+  "no_calibration": "去掉特征校准",
+  "no_retrieval": "去掉对比式检索",
+  "no_abstain": "完整排序（不拒答）",
+  "astar": "A*",
+  "mcts": "MCTS",
+  "ga": "遗传算法",
+  "astar_mcts": "A*+MCTS"
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+  });
+}
+
+function fillMethods() {
+  const sel = document.getElementById("method");
+  Object.keys(METHOD_LABELS).forEach(function (k) {
+    const opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = METHOD_LABELS[k];
+    sel.appendChild(opt);
+  });
+  sel.value = "full";
+}
+
+async function loadExamples() {
+  try {
+    const res = await fetch("/api/examples");
+    const data = await res.json();
+    const box = document.getElementById("examples");
+    box.innerHTML = "";
+    data.examples.forEach(function (ex) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "示例 " + ex.hop + " 跳：" + ex.question.slice(0, 16) + "…";
+      btn.title = ex.question;
+      btn.onclick = function () {
+        document.getElementById("question").value = ex.question;
+        document.getElementById("topic").value = ex.topic;
+        document.getElementById("hop").value = ex.hop;
+      };
+      box.appendChild(btn);
+    });
+  } catch (e) {
+    console.warn(e);
+  }
+}
+
+function renderPath(entities, relations) {
+  if (!entities || entities.length === 0) return "";
+  let html = '<span class="ent">' + esc(entities[0]) + "</span>";
+  for (let i = 0; i < relations.length; i++) {
+    html += ' <span class="rel">—' + esc(relations[i]) + "→</span> ";
+    html += '<span class="ent">' + esc(entities[i + 1]) + "</span>";
+  }
+  return html;
+}
+
+function renderResult(data) {
+  const card = document.getElementById("resultCard");
+  const body = document.getElementById("resultBody");
+  card.hidden = false;
+  if (!data.ok) {
+    body.innerHTML = '<div class="error">' + esc(data.error || "请求失败") + "</div>";
+    return;
+  }
+  const conf = (data.confidence * 100).toFixed(1);
+  const abstain = data.abstain;
+  let html = '<div class="answer-box">';
+  if (abstain) {
+    html += '<div class="answer abstain">已拒答（置信度不足）</div>';
+    html += '<span class="tag warn">低于阈值 ' + esc(data.threshold) + "</span>";
+  } else {
+    html += '<div class="answer">' + esc(data.answer) + "</div>";
+    html += '<span class="tag">置信度 ' + conf + "%</span>";
+  }
+  html += "</div>";
+  html += '<div class="meta">候选路径数：' + data.n_candidates +
+          "　阈值：" + data.threshold + "　耗时：" + data.time_ms + " ms" +
+          '　<span class="bar' + (data.confidence < 0.5 ? " low" : "") + '"><span style="width:' +
+          Math.min(100, data.confidence * 100) + '%"></span></span></div>';
+  if (data.entities && data.entities.length) {
+    html += '<div class="path">' + renderPath(data.entities, data.relations) + "</div>";
+  }
+  html += "<table><thead><tr><th>排名</th><th>推理路径</th><th>答案</th>" +
+          '<th class="num">检索分</th><th class="num">综合分</th><th class="num">置信度</th>' +
+          "<th>阈值</th></tr></thead><tbody>";
+  data.candidates.forEach(function (c, i) {
+    html += '<tr class="' + (i === 0 ? "top" : "") + '"><td>' + (i + 1) + "</td>";
+    html += "<td>" + renderPath(c.entities, c.relations) + "</td>";
+    html += "<td>" + esc(c.answer) + "</td>";
+    html += '<td class="num">' + c.retr_score.toFixed(3) + "</td>";
+    html += '<td class="num">' + c.final_score.toFixed(3) + "</td>";
+    html += '<td class="num">' + (c.confidence * 100).toFixed(1) + "%</td>";
+    html += "<td>" + (c.above_threshold ? "通过" : "拒答") + "</td></tr>";
+  });
+  html += "</tbody></table>";
+  body.innerHTML = html;
+}
+
+async function submitQuery() {
+  const btn = document.getElementById("submit");
+  const question = document.getElementById("question").value.trim();
+  if (!question) {
+    document.getElementById("resultCard").hidden = false;
+    document.getElementById("resultBody").innerHTML = '<div class="error">请先输入问题</div>';
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "推理中…";
+  try {
+    const res = await fetch("/api/query", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        question: question,
+        topic: document.getElementById("topic").value.trim(),
+        hop: parseInt(document.getElementById("hop").value, 10),
+        method: document.getElementById("method").value
+      })
+    });
+    const data = await res.json();
+    renderResult(data);
+  } catch (e) {
+    renderResult({ok: false, error: "无法连接服务：" + e.message});
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "开始推理";
+  }
+}
+
+fillMethods();
+loadExamples();
+document.getElementById("submit").onclick = submitQuery;
+</script>
+</body>
+</html>

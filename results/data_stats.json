@@ -1,0 +1,41 @@
+{
+ "n_entities": 610,
+ "n_triples": 2318,
+ "n_entities_by_type": {
+  "Award": 50,
+  "Genre": 20,
+  "Org": 60,
+  "Person": 180,
+  "Place": 60,
+  "Work": 240
+ },
+ "n_relations": 12,
+ "n_questions": {
+  "support": 400,
+  "calib": 100,
+  "test_seen": 250,
+  "test_unseen": 250
+ },
+ "n_by_hop": {
+  "support": {
+   "1": 192,
+   "2": 144,
+   "3": 64
+  },
+  "calib": {
+   "1": 48,
+   "2": 36,
+   "3": 16
+  },
+  "test_seen": {
+   "1": 120,
+   "2": 90,
+   "3": 40
+  },
+  "test_unseen": {
+   "1": 120,
+   "2": 90,
+   "3": 40
+  }
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "question": {
+  "id": "test_unseen_42_00",
+  "question": "P136拍的作品的制作公司的办公点设在哪里？",
+  "topic": "P136",
+  "topic_type": "Person",
+  "hop": 3,
+  "gold_chain": [
+   "导演",
+   "出品公司",
+   "总部"
+  ],
+  "answers": [
+   "L058",
+   "L059"
+  ],
+  "split": "test_unseen",
+  "template_kind": "unseen"
+ },
+ "prediction": {
+  "answer": "L059",
+  "relations": [
+   "导演",
+   "出品公司",
+   "总部"
+  ],
+  "confidence": 0.8629162472987105,
+  "abstain": false
+ },
+ "top_candidates": [
+  {
+   "relations": [
+    "导演",
+    "出品公司",
+    "总部"
+   ],
+   "entities": [
+    "P136",
+    "W133",
+    "O053",
+    "L059"
+   ],
+   "answer": "L059",
+   "rel_score": 0.1714,
+   "trans_score": 0.375,
+   "retr_score": 0.0241,
+   "final_score": 0.2734,
+   "confidence": 0.8629,
+   "is_gold_path": true
+  },
+  {
+   "relations": [
+    "导演",
+    "出品公司",
+    "总部"
+   ],
+   "entities": [
+    "P136",
+    "W209",
+    "O056",
+    "L058"
+   ],
+   "answer": "L058",
+   "rel_score": 0.1714,
+   "trans_score": 0.375,
+   "retr_score": 0.0241,
+   "final_score": 0.2577,
+   "confidence": 0.8586,
+   "is_gold_path": true
+  },
+  {
+   "relations": [
+    "导演",
+    "出品公司",
+    "母公司"
+   ],
+   "entities": [
+    "P136",
+    "W209",
+    "O056",
+    "O027"
+   ],
+   "answer": "O027",
+   "rel_score": 0.1765,
+   "trans_score": 0.375,
+   "retr_score": -0.1676,
+   "final_score": 0.0389,
+   "confidence": 0.7856,
+   "is_gold_path": false
+  },
+  {
+   "relations": [
+    "主演",
+    "出品公司",
+    "母公司"
+   ],
+   "entities": [
+    "P136",
+    "W098",
+    "O058",
+    "O015"
+   ],
+   "answer": "O015",
+   "rel_score": 0.1764,
+   "trans_score": 0.2692,
+   "retr_score": -0.1676,
+   "final_score": 0.0256,
+   "confidence": 0.7804,
+   "is_gold_path": false
+  },
+  {
+   "relations": [
+    "主演",
+    "出品公司",
+    "总部"
+   ],
+   "entities": [
+    "P136",
+    "W098",
+    "O058",
+    "L054"
+   ],
+   "answer": "L054",
+   "rel_score": 0.1713,
+   "trans_score": 0.2692,
+   "retr_score": -0.1676,
+   "final_score": 0.0205,
+   "confidence": 0.7783,
+   "is_gold_path": false
+  },
+  {
+   "relations": [
+    "主演",
+    "出品公司",
+    "总部"
+   ],
+   "entities": [
+    "P136",
+    "W203",
+    "O017",
+    "L051"
+   ],
+   "answer": "L051",
+   "rel_score": 0.1713,
+   "trans_score": 0.2692,
+   "retr_score": -0.1676,
+   "final_score": 0.0205,
+   "confidence": 0.7783,
+   "is_gold_path": false
+  },
+  {
+   "relations": [
+    "编剧",
+    "出品公司",
+    "母公司"
+   ],
+   "entities": [
+    "P136",
+    "W016",
+    "O002",
+    "O001"
+   ],
+   "answer": "O001",
+   "rel_score": 0.1763,
+   "trans_score": 0.1964,
+   "retr_score": -0.1676,
+   "final_score": 0.0164,
+   "confidence": 0.7767,
+   "is_gold_path": false
+  },
+  {
+   "relations": [
+    "编剧",
+    "出品公司",
+    "总部"
+   ],
+   "entities": [
+    "P136",
+    "W016",
+    "O028",
+    "L044"
+   ],
+   "answer": "L044",
+   "rel_score": 0.1712,
+   "trans_score": 0.1964,
+   "retr_score": -0.1676,
+   "final_score": 0.0113,
+   "confidence": 0.7746,
+   "is_gold_path": false
+  }
+ ]
+}

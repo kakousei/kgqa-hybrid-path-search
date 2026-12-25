@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+*.tmp
+.DS_Store
+
+# 个人材料不要上传到公开仓库
+*.docx
+*.pdf
+build_paper.py

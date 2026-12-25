@@ -1,0 +1,34 @@
+{
+ "full": {
+  "lam": 1.25,
+  "threshold": 0.6344457976979638,
+  "calib_acc": 0.9,
+  "calib_coverage": 1.0,
+  "calib_precision": 0.9,
+  "n_calib": 100
+ },
+ "no_ga": {
+  "lam": 1.25,
+  "threshold": 0.6344457976979638,
+  "calib_acc": 0.9,
+  "calib_coverage": 1.0,
+  "calib_precision": 0.9,
+  "n_calib": 100
+ },
+ "no_retrieval": {
+  "lam": 0.0,
+  "threshold": 0.8384457732654582,
+  "calib_acc": 0.74,
+  "calib_coverage": 0.53,
+  "calib_precision": 0.9056603773584906,
+  "n_calib": 100
+ },
+ "no_semantic": {
+  "lam": 0.5,
+  "threshold": 0.7201242599304654,
+  "calib_acc": 0.85,
+  "calib_coverage": 0.91,
+  "calib_precision": 0.9010989010989011,
+  "n_calib": 100
+ }
+}
